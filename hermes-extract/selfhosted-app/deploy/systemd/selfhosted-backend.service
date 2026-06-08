@@ -1,0 +1,15 @@
+[Unit]
+Description=Self-Hosted Control App Backend
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/selfhosted-app/backend
+EnvironmentFile=/opt/selfhosted-app/backend/.env
+ExecStart=/opt/selfhosted-app/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+User=selfhosted
+Group=selfhosted
+
+[Install]
+WantedBy=multi-user.target
